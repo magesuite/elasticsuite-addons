@@ -26,6 +26,8 @@ class IndexLowestChildValueOfDecimalAttributesTest extends \PHPUnit\Framework\Te
         'extension_attributes' => null,
     ];
 
+    protected const array CONFIGURABLE_ATTRIBUTE_DATA = ['extension_attributes' => null];
+
     protected const array FIRST_CHILD_DATA = ['custom_attributes' => [['attribute_code' => self::DECIMAL_ATTRIBUTE_CODE, 'value' => 1500]]];
 
     protected const array SECOND_CHILD_DATA = ['custom_attributes' => [['attribute_code' => self::DECIMAL_ATTRIBUTE_CODE, 'value' => 900]]];
@@ -51,7 +53,7 @@ class IndexLowestChildValueOfDecimalAttributesTest extends \PHPUnit\Framework\Te
         DbIsolation(true),
         Config(LayeredNavigation::XML_PATH_INDEX_LOWEST_CHILD_VALUE_OF_DECIMAL_ATTRIBUTES, 1, 'store', 'default'),
         DataFixture(AttributeFixture::class, self::DECIMAL_ATTRIBUTE_DATA, 'decimal_attribute'),
-        DataFixture(ConfigurableAttributeFixture::class, as: 'configurable_attribute'),
+        DataFixture(ConfigurableAttributeFixture::class, self::CONFIGURABLE_ATTRIBUTE_DATA, 'configurable_attribute'),
         DataFixture(ProductFixture::class, self::FIRST_CHILD_DATA, 'first_child'),
         DataFixture(ProductFixture::class, self::SECOND_CHILD_DATA, 'second_child'),
         DataFixture(ConfigurableProductFixture::class, self::CONFIGURABLE_PRODUCT_DATA, 'configurable_product'),
@@ -66,7 +68,7 @@ class IndexLowestChildValueOfDecimalAttributesTest extends \PHPUnit\Framework\Te
         DbIsolation(true),
         Config(LayeredNavigation::XML_PATH_INDEX_LOWEST_CHILD_VALUE_OF_DECIMAL_ATTRIBUTES, 0, 'store', 'default'),
         DataFixture(AttributeFixture::class, self::DECIMAL_ATTRIBUTE_DATA, 'decimal_attribute'),
-        DataFixture(ConfigurableAttributeFixture::class, as: 'configurable_attribute'),
+        DataFixture(ConfigurableAttributeFixture::class, self::CONFIGURABLE_ATTRIBUTE_DATA, 'configurable_attribute'),
         DataFixture(ProductFixture::class, self::FIRST_CHILD_DATA, 'first_child'),
         DataFixture(ProductFixture::class, self::SECOND_CHILD_DATA, 'second_child'),
         DataFixture(ConfigurableProductFixture::class, self::CONFIGURABLE_PRODUCT_DATA, 'configurable_product'),
