@@ -23,6 +23,7 @@ class IndexLowestChildValueOfDecimalAttributesTest extends \PHPUnit\Framework\Te
         'backend_type' => 'decimal',
         'frontend_input' => 'price',
         'is_filterable' => 1,
+        'extension_attributes' => null,
     ];
 
     protected const array FIRST_CHILD_DATA = ['custom_attributes' => [['attribute_code' => self::DECIMAL_ATTRIBUTE_CODE, 'value' => 1500]]];
